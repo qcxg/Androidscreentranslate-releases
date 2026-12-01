@@ -6,9 +6,9 @@ Screen Translator 是 Android 即時螢幕翻譯工具。它從本機 OCR、Andr
 
 Screen Translator is an Android tool for translating text while using other apps. It obtains text through on-device OCR, Android accessibility nodes, or LSPosed hooks, translates it with services chosen by the user, and displays a subtitle overlay. The main app works on its own; Hook subtitles additionally require the matching module and a compatible framework.
 
-本指南對應 1.0.7，同時供使用者與適配作者閱讀。第三方規則接口自 1.0.6 起支援；1.0.5 及之前的 Hook 匯入目錄只記錄描述。請成對更新主程式與 Hook。
+本指南對應 1.1.0，同時供使用者與適配作者閱讀。第三方規則接口自 1.0.6 起支援；1.0.5 及之前的 Hook 匯入目錄只記錄描述。請成對更新主程式與 Hook。
 
-This guide covers 1.0.7 and is for users and adapter authors. Third-party runtime rules are supported starting with 1.0.6; Hook catalogs in 1.0.5 and earlier only stored descriptions. Update the main app and Hook module together.
+This guide covers 1.1.0 and is for users and adapter authors. Third-party runtime rules are supported starting with 1.0.6; Hook catalogs in 1.0.5 and earlier only stored descriptions. Update the main app and Hook module together.
 
 ### 官方入口 / Official links
 
@@ -83,6 +83,20 @@ Install `screen-translator-hook.apk` and enable it in a compatible LSPosed/libxp
 自訂 Hook 規則另需框架支援 Remote Preferences。主程式與模組的簽章必須相同，否則規則同步與作用域通訊可能無法完成。一般使用者使用配套正式 APK 即可。
 
 Custom Hook rules also require framework Remote Preferences. The app and module must share a signing certificate for configuration/scope communication. Use the matching official APK pair for normal installation.
+
+### AI 高級字幕 / Advanced AI subtitles
+
+啟用配套 Hook 模組與 YouTube 作用域後，從首頁頂部星芒圖示進入 AI 設定，開啟總開關並設定 OpenAI 相容 API 網址、金鑰與模型。模型清單可從端點取得，可設定思考程度、語氣與自訂提示詞預設。AI 啟用期間使用 Hook 模式；影片在原生 YouTube 播放，App 只讀取可用字幕與播放位置，不下載影片或音訊。
+
+Enable the matching Hook module and YouTube scope, then open AI settings using the star icon at the top of Home. Enable AI mode and configure an OpenAI-compatible endpoint, key, and model. Fetch models from the endpoint and configure reasoning effort, tone, and prompt presets. AI mode uses Hook; playback stays in the native YouTube app, while translation reads available captions and playback positions without downloading video or audio.
+
+觀看預翻可按句數或影片時長設定緩衝、首輪數量與提前續翻；拖動影片時間軸後會從新位置補齊缺漏。也可使用全文翻譯。詳情頁的全翻膠囊顯示進度，點擊可中斷，已保存的譯文保留；再次全翻只補缺漏。沒有可用 API 時可匯出附提示詞的 MD／TXT，手動翻譯後導回。
+
+Configure watching buffers by sentence count or video duration, with an optional smaller first batch and early refill. Seeking fills missing translations around the new position. Full translation is also available: its detail-page capsule shows progress and can interrupt the current request while keeping saved translations; restarting fills only the gaps. Without an API, export MD/TXT with translation prompts and import the translated results.
+
+AI 字幕從主程式「字幕錄製」入口管理，無論一般錄製開關是否開啟都會保存。可搜尋與篩選影片、查看雙語時間軸、逐句跳轉 YouTube 重放，並匯出 SRT 或 JSON 備份。浮窗與其他模式共用外觀、字級及快速設定；大型歷史視窗可手動捲動及返回當前句。Android 12+ 且裝置支援時提供跨視窗毛玻璃模糊。
+
+Manage AI subtitles from the main app's Recordings page; they are saved regardless of the ordinary recording switch. Search and filter videos, inspect bilingual timelines, replay individual cues in YouTube, and export SRT or JSON backups. Overlays share appearance, text sizing, and quick controls with other modes. The large history view supports manual scrolling and returning to the current cue. Cross-window frosted blur is available on supported Android 12+ devices.
 
 ## 4. 導入第三方適配 / Import a third-party adapter
 
